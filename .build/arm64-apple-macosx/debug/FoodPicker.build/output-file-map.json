@@ -1,0 +1,26 @@
+{
+  "": {
+    "swift-dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/master.swiftdeps"
+  },
+  "/Users/zaf4/dev/anapp/Sources/FoodPicker/ContentView.swift": {
+    "dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView.d",
+    "object": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView.swift.o",
+    "swiftmodule": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView~partial.swiftmodule",
+    "swift-dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView.swiftdeps",
+    "diagnostics": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView.dia"
+  },
+  "/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodModel.swift": {
+    "dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel.d",
+    "object": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel.swift.o",
+    "swiftmodule": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel~partial.swiftmodule",
+    "swift-dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel.swiftdeps",
+    "diagnostics": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel.dia"
+  },
+  "/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodPickerApp.swift": {
+    "dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp.d",
+    "object": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp.swift.o",
+    "swiftmodule": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp~partial.swiftmodule",
+    "swift-dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp.swiftdeps",
+    "diagnostics": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp.dia"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "": {
+    "dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPicker.d",
+    "object": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPicker.o",
+    "swift-dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/master.swiftdeps"
+  },
+  "/Users/zaf4/dev/anapp/Sources/FoodPicker/ContentView.swift": {
+    "object": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/ContentView.swift.o",
+    "swiftmodule": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/ContentView~partial.swiftmodule",
+    "swift-dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/ContentView.swiftdeps",
+    "diagnostics": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/ContentView.dia"
+  },
+  "/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodModel.swift": {
+    "object": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodModel.swift.o",
+    "swiftmodule": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodModel~partial.swiftmodule",
+    "swift-dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodModel.swiftdeps",
+    "diagnostics": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodModel.dia"
+  },
+  "/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodPickerApp.swift": {
+    "object": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPickerApp.swift.o",
+    "swiftmodule": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPickerApp~partial.swiftmodule",
+    "swift-dependencies": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPickerApp.swiftdeps",
+    "diagnostics": "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPickerApp.dia"
+  }
+}

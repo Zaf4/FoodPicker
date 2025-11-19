@@ -3,59 +3,74 @@ client:
   file-system: device-agnostic
 tools: {}
 targets:
-  "FoodPicker-arm64-apple-macosx26.0-release.exe": ["<FoodPicker-arm64-apple-macosx26.0-release.exe>"]
-  "FoodPicker-arm64-apple-macosx26.0-release.module": ["<FoodPicker-arm64-apple-macosx26.0-release.module>"]
+  "FoodPicker-arm64-apple-macosx26.0-debug.exe": ["<FoodPicker-arm64-apple-macosx26.0-debug.exe>"]
+  "FoodPicker-arm64-apple-macosx26.0-debug.module": ["<FoodPicker-arm64-apple-macosx26.0-debug.module>"]
   "PackageStructure": ["<PackageStructure>"]
-  "main": ["<FoodPicker-arm64-apple-macosx26.0-release.exe>","<FoodPicker-arm64-apple-macosx26.0-release.module>"]
-  "test": ["<FoodPicker-arm64-apple-macosx26.0-release.exe>","<FoodPicker-arm64-apple-macosx26.0-release.module>"]
+  "main": ["<FoodPicker-arm64-apple-macosx26.0-debug.exe>","<FoodPicker-arm64-apple-macosx26.0-debug.module>"]
+  "test": ["<FoodPicker-arm64-apple-macosx26.0-debug.exe>","<FoodPicker-arm64-apple-macosx26.0-debug.module>"]
 default: "main"
 nodes:
   "/Users/zaf4/dev/anapp/Sources/FoodPicker/":
     is-directory-structure: true
     content-exclusion-patterns: [".git",".build"]
+  "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker":
+    is-mutated: true
 commands:
-  "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/sources":
+  "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker-entitlement.plist"]
+    description: "Write auxiliary file /Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker-entitlement.plist"
+
+  "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/sources":
     tool: write-auxiliary-file
     inputs: ["<sources-file-list>","/Users/zaf4/dev/anapp/Sources/FoodPicker/ContentView.swift","/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodModel.swift","/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodPickerApp.swift"]
-    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/sources"]
-    description: "Write auxiliary file /Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/sources"
+    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/sources"]
+    description: "Write auxiliary file /Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/sources"
 
-  "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.product/Objects.LinkFileList":
+  "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.product/Objects.LinkFileList":
     tool: write-auxiliary-file
-    inputs: ["<link-file-list>","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/ContentView.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodModel.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPickerApp.swift.o"]
-    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.product/Objects.LinkFileList"]
-    description: "Write auxiliary file /Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.product/Objects.LinkFileList"
+    inputs: ["<link-file-list>","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp.swift.o"]
+    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.product/Objects.LinkFileList"
 
-  "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt":
+  "/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt":
     tool: write-auxiliary-file
     inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
-    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"]
+    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"]
     always-out-of-date: "true"
-    description: "Write auxiliary file /Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+    description: "Write auxiliary file /Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
 
-  "<FoodPicker-arm64-apple-macosx26.0-release.exe>":
+  "<FoodPicker-arm64-apple-macosx26.0-debug.exe>":
     tool: phony
-    inputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker"]
-    outputs: ["<FoodPicker-arm64-apple-macosx26.0-release.exe>"]
+    inputs: ["<FoodPicker-arm64-apple-macosx26.0-debug.exe-CodeSigning>"]
+    outputs: ["<FoodPicker-arm64-apple-macosx26.0-debug.exe>"]
 
-  "<FoodPicker-arm64-apple-macosx26.0-release.module>":
+  "<FoodPicker-arm64-apple-macosx26.0-debug.module>":
     tool: phony
-    inputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/ContentView.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodModel.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPickerApp.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/Modules/FoodPicker.swiftmodule"]
-    outputs: ["<FoodPicker-arm64-apple-macosx26.0-release.module>"]
+    inputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/Modules/FoodPicker.swiftmodule"]
+    outputs: ["<FoodPicker-arm64-apple-macosx26.0-debug.module>"]
 
-  "C.FoodPicker-arm64-apple-macosx26.0-release.exe":
+  "C.FoodPicker-arm64-apple-macosx26.0-debug.exe":
     tool: shell
-    inputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/ContentView.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodModel.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPickerApp.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.product/Objects.LinkFileList"]
-    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker"]
-    description: "Linking ./.build/arm64-apple-macosx/release/FoodPicker"
-    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release","-o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker","-module-name","FoodPicker","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-dead_strip","-Xlinker","-alias","-Xlinker","_FoodPicker_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.product/Objects.LinkFileList","-target","arm64-apple-macosx14.0","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+    inputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.product/Objects.LinkFileList"]
+    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/FoodPicker"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug","-o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker","-module-name","FoodPicker","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_FoodPicker_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.product/Objects.LinkFileList","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/Modules/FoodPicker.swiftmodule","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
 
-  "C.FoodPicker-arm64-apple-macosx26.0-release.module":
+  "C.FoodPicker-arm64-apple-macosx26.0-debug.exe-entitlements":
     tool: shell
-    inputs: ["/Users/zaf4/dev/anapp/Sources/FoodPicker/ContentView.swift","/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodModel.swift","/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodPickerApp.swift","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/sources"]
-    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/ContentView.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodModel.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/FoodPickerApp.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/Modules/FoodPicker.swiftmodule"]
+    inputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker-entitlement.plist"]
+    outputs: ["<FoodPicker-arm64-apple-macosx26.0-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to ./.build/arm64-apple-macosx/debug/FoodPicker"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker-entitlement.plist","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker"]
+
+  "C.FoodPicker-arm64-apple-macosx26.0-debug.module":
+    tool: shell
+    inputs: ["/Users/zaf4/dev/anapp/Sources/FoodPicker/ContentView.swift","/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodModel.swift","/Users/zaf4/dev/anapp/Sources/FoodPicker/FoodPickerApp.swift","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/sources"]
+    outputs: ["/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/ContentView.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodModel.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/FoodPickerApp.swift.o","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/Modules/FoodPicker.swiftmodule"]
     description: "Compiling Swift Module 'FoodPicker' (3 sources)"
-    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","FoodPicker","-emit-dependencies","-emit-module","-emit-module-path","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/Modules/FoodPicker.swiftmodule","-output-file-map","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/output-file-map.json","-whole-module-optimization","-num-threads","12","-c","@/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/FoodPicker.build/sources","-I","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/Modules","-target","arm64-apple-macosx14.0","-whole-module-optimization","-num-threads","12","-serialize-diagnostics","-O","-j12","-DSWIFT_PACKAGE","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/release/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","FoodPicker_main","-color-diagnostics","-swift-version","5","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","anapp"]
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","FoodPicker","-emit-dependencies","-emit-module","-emit-module-path","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/Modules/FoodPicker.swiftmodule","-output-file-map","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/output-file-map.json","-incremental","-c","@/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/FoodPicker.build/sources","-I","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/zaf4/dev/anapp/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","FoodPicker_main","-color-diagnostics","-swift-version","5","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","anapp"]
 
   "PackageStructure":
     tool: package-structure-tool

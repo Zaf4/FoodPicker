@@ -19,7 +19,8 @@ struct ContentView: View {
             }
             
             if model.categories.isEmpty {
-                VStack(spacing: 30) {
+                ScrollView {
+                    VStack(spacing: 30) {
                     Text("Select a CSV or TSV file to get started")
                         .font(.title)
                         .foregroundColor(.secondary)
@@ -80,8 +81,11 @@ struct ContentView: View {
                     }
                     .font(.title2)
                     .padding()
+
                 }
-            } else {
+                .padding()
+            }
+        } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         ForEach(model.categories, id: \.self) { category in
@@ -127,7 +131,9 @@ struct ContentView: View {
                 .padding(.bottom)
             }
         }
+        #if os(macOS)
         .frame(minWidth: 600, minHeight: 700)
+        #endif
         .fileImporter(
             isPresented: $isImporting,
             allowedContentTypes: [UTType.commaSeparatedText, UTType.tabSeparatedText, UTType.plainText],
